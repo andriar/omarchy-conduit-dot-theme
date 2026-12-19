@@ -10,7 +10,7 @@ jobs:
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq shellcheck librsvg2-bin
       - run: shellcheck install.sh hooks/20-conduit-dot-icons
       - name: Every icon template is well-formed SVG
-        run: for f in icons/*.svg.tpl; do sed -E 's/\{\{ [a-z_]+ \}\}/#888888/g' "$f" | rsvg-convert -o /dev/null; done
+        run: for f in icons/*.svg.tpl; do sed -E 's/\{\{ [a-z_]+ \}\}/#888888/g' "$f" | rsvg-convert -o "${RUNNER_TEMP:-/tmp}/x.png"; done
       - name: Theme has the required files
         run: test -f theme/colors.toml && test -f theme/shell.toml && [ "$(ls theme/backgrounds | wc -l)" -ge 2 ]
       - name: Installer runs into a scratch HOME
