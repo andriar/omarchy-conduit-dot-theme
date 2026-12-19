@@ -14,4 +14,6 @@ A black, white and one-red Omarchy theme in the Conduit Dot design language (dot
 
 Revert with `omarchy theme set "<other theme>"`. The hook only acts for this theme.
 
-Design system: Conduit Dot (see the Conduit VPN repo's DESIGN.md).
+Design system: Conduit Dot.
+
+Design system and installer: omarchy-conduit.
