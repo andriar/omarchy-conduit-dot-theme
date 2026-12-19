@@ -4,6 +4,12 @@ set -euo pipefail
 here=$(cd "$(dirname "$0")" && pwd)
 cfg="${XDG_CONFIG_HOME:-$HOME/.config}/omarchy"
 mkdir -p "$cfg/themes/conduit-dot" "$cfg/icons/conduit-dot" "$cfg/hooks/theme-set.d" "$HOME/.local/share/icons/ConduitDot"
+# Drop numbered wallpapers (1-name.jpg ...) that this repo no longer ships; wallpapers you added under other names stay.
+if [[ -d $cfg/themes/conduit-dot/backgrounds ]]; then
+  for old in "$cfg/themes/conduit-dot/backgrounds/"[0-9]*-*; do
+    [[ -e $old && ! -e $here/theme/backgrounds/$(basename "$old") ]] && rm -f "$old"
+  done
+fi
 cp -r "$here/theme/." "$cfg/themes/conduit-dot/"
 cp -r "$here/icons/." "$cfg/icons/conduit-dot/"
 cp -r "$here/icon-theme/." "$HOME/.local/share/icons/ConduitDot/"
