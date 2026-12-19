@@ -29,14 +29,16 @@ AR=W/H
 def moon(u,v,i,j):
     mx,my,R=0.70,0.30,0.115
     d=math.hypot((u-mx)*AR,v-my)
-    l=0.03+0.26*smooth(0.15,0.68,v)                   # sky: dark above, a glow at the horizon
+    l=0.03+0.17*smooth(0.15,0.64,v)                   # sky: dark above, a glow at the horizon
     if h(i,j,3)>0.983 and v<0.45: l=0.55              # stars
     if d>R: l+=0.30*math.exp(-(d-R)/(R*0.7))
     else:
         l=0.80+0.20*smooth(.35,.7,fbm(u*14,v*14,9))-0.20*smooth(.55,.95,fbm(u*5+3,v*5,2))   # the face of the moon
-    for k,(base,amp,fr,dark) in enumerate([(0.62,0.06,2.2,0.13),(0.74,0.07,3.1,0.065),(0.87,0.05,4.3,0.0)]):
-        y=base+amp*(fbm(u*fr*3+k*7,0,k)-.5)*2+0.012*math.sin(u*9+k)
-        if v>y: return dark+0.02*fbm(u*40,v*40,k)*(1 if dark>0 else 0)
+    for k,(base,amp,fr,dark) in enumerate([(0.60,0.10,2.0,0.085),(0.72,0.10,2.8,0.04),(0.85,0.08,3.8,0.0)]):
+        peak=1-abs(2*fbm(u*fr*2.2+k*7,k,k)-1)
+        y=base+amp*(0.55-peak)
+        if v>y: l=dark
+        elif y-v<0.07: l=max(l,dark+0.15*(1-(y-v)/0.07)**1.5)      # mist lying on the hill
     return l
 render('1-moon',moon)
 # 2 Tide: a night sea. The moon low over the horizon, its reflection broken into dashes, waves that crowd together towards the horizon.
