@@ -1,6 +1,6 @@
 # Conduit Dot paintings: pictures painted with dots only. The size of a dot is how much light is there
 # (area ~ brightness, the way a newspaper halftone works). One ink, one ground, no red.
-# Usage: python3 gen_paintings.py <outdir>   -> 1-moon.svg 2-tide.svg 3-ridges.svg (3840x2160)
+# Usage: python3 gen_paintings.py <outdir>   -> 1-moon.svg 2-tide.svg 3-ridges.svg 5-city.svg (3840x2160)
 import math, sys
 W,H=3840,2160; P=24                                  # pitch 24 = half of the 48 px grid
 cols,rows=W//P,H//P; ox=(W-cols*P)//2+P//2; oy=(H-rows*P)//2+P//2
@@ -69,3 +69,31 @@ def ridges(u,v,i,j):
         elif y-v<0.11: l=max(l,body+0.20*(1-(y-v)/0.11)**1.4)   # mist lying above the ridge
     return l
 render('3-ridges',ridges)
+
+# 5 City in haze: a dark sky, a pale far row of towers fading into haze, a black near row in front.
+# Buildings are whole numbers of dots wide and high, so every edge sits on the grid. A window is one dot.
+def towers(seed,x0,x1,wmin,wmax,hmin,hmax,gap=0.75):
+    out=[]; x=x0; k=0
+    while x<x1:
+        w=wmin+int(h(k,seed,1)*(wmax-wmin+1)); ht=hmin+int(h(k,seed,2)*(hmax-hmin+1))
+        out.append((x,x+w,ht,int(h(k,seed,3)*3))); x+=w+(1 if h(k,seed,4)>gap else 0); k+=1
+    return out
+FAR=towers(5,-2,cols+2,6,11,26,52); NEAR=towers(9,-2,cols+2,7,14,10,28,gap=2)   # gap=2: no gaps, the near row is one unbroken black mass
+GROUND=rows-10                                         # the near towers stand on this row
+def city(u,v,i,j):
+    l=0.035+0.06*smooth(0.1,0.7,v)                     # sky: very dark, a little lighter low down
+    if h(i,j,3)>0.985 and v<0.30: l=0.50               # a few stars, high up only
+    for (a,b,ht,kind) in FAR:
+        top=GROUND-ht
+        if a<=i<b and j>=top:
+            l=0.34-0.20*smooth(top,GROUND,j)           # pale at the top, lost in haze at the foot
+            if (i-a)%2==1 and (j-top)%3==1 and i<b-1 and j>top and h(i//2,j//3,a)>0.84: l=0.90   # about one window in five is lit
+        if kind==1 and i==(a+b)//2 and top-7<=j<top: l=0.34   # an antenna
+    for (a,b,ht,kind) in NEAR:
+        top=GROUND-ht
+        if a<=i<b and j>=top:
+            l=0.008
+        if kind==0 and i==(a+b)//2 and top-4<=j<top: l=0.010   # a mast
+    if j>=GROUND: l=0.010                              # the street
+    return l
+render('5-city',city)
