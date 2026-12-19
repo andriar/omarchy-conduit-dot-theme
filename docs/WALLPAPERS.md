@@ -28,6 +28,7 @@ One ink, one ground, no red. The lower third of each is left dark on purpose, be
 | `1-moon` | A full moon over hills that get darker as they come closer. |
 | `2-tide` | A night sea; the moon's reflection broken into dashes, waves crowding towards the horizon. |
 | `3-ridges` | Six ridges in mist: the far ones pale, the near ones lost in the dark. |
+| `5-city` | A city in haze: pale far towers with a few lit windows, one black row of towers in front. |
 | `4-fault` | Not a painting: the rule "red only means fault" (one red dot in a calm field). |
 
-`tools/gen_paintings.py <dir>` writes the first three, `tools/gen_wallpapers.py <dir>` the earlier rule pictures (line, conduit, fault, morph).
+`tools/gen_paintings.py <dir>` writes the paintings (moon, tide, ridges, city), `tools/gen_wallpapers.py <dir>` the earlier rule pictures (line, conduit, fault, morph).
