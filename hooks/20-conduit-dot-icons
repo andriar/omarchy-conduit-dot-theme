@@ -1,0 +1,7 @@
+#!/bin/bash
+# Keep the Conduit Dot folder/file icons while the Conduit Dot theme is active;
+# omarchy-theme-set-gnome/-qt reset the icon theme to Adwaita on every switch.
+[[ ${1:-} == "conduit_dot" || ${1:-} == "conduit-dot" ]] || exit 0
+gsettings set org.gnome.desktop.interface icon-theme ConduitDot
+f="$HOME/.config/qtengine/config.json"
+[[ -f $f ]] && jq '.theme.iconTheme = "ConduitDot"' "$f" >"$f.tmp" && mv "$f.tmp" "$f"
