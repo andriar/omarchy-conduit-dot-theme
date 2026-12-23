@@ -1,5 +1,5 @@
 import json, os, sys
-I=json.load(open('/tmp/claude-1000/s/579245593789/scratchpad/icons/out/project/assets/Icons/icons.json'))['icons']
+I=json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'pictograms.json')))['icons']
 def lit(rows): return {(x,y) for y,r in enumerate(rows) for x,c in enumerate(r) if c=='#'}
 def inner(rows,ox,oy): return {(x+ox,y+oy) for y,r in enumerate(rows) for x,c in enumerate(r) if c=='#'}
 G={ 'download':["..#..","..#..","#.#.#",".###.","..#.."],
@@ -34,7 +34,7 @@ def svg(l):
             on=(x,y) in l
             d.append(f'<circle cx="{off+x*P+P//2}" cy="{off+y*P+P//2}" r="{15 if on else 5}" fill="#ececec"'+('' if on else ' fill-opacity=".14"')+'/>')
     return '<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">'+''.join(d)+'</svg>\n'
-root=os.path.expanduser('~/.local/share/icons/ConduitDot')
+root=sys.argv[1] if len(sys.argv)>1 else os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','icon-theme')
 for sub,items in (('scalable/places',places),('scalable/mimetypes',mimes)):
     os.makedirs(os.path.join(root,sub),exist_ok=True)
     for n,l in items.items(): open(os.path.join(root,sub,n+'.svg'),'w').write(svg(l))
