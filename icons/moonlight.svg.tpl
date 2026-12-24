@@ -29,11 +29,11 @@
   <circle cx="196" cy="166" r="4" fill="{{ foreground }}" fill-opacity=".16"/>
   <circle cx="226" cy="166" r="10" fill="{{ foreground }}"/>
   <circle cx="256" cy="166" r="4" fill="{{ foreground }}" fill-opacity=".16"/>
-  <circle cx="286" cy="166" r="4" fill="{{ foreground }}" fill-opacity=".16"/>
-  <circle cx="316" cy="166" r="10" fill="{{ foreground }}"/>
-  <circle cx="346" cy="166" r="10" fill="{{ foreground }}"/>
-  <circle cx="376" cy="166" r="10" fill="{{ foreground }}"/>
-  <circle cx="406" cy="166" r="4" fill="{{ foreground }}" fill-opacity=".16"/>
+  <circle cx="286" cy="166" r="10" fill="{{ foreground }}"/>
+  <circle cx="316" cy="166" r="4" fill="{{ foreground }}" fill-opacity=".16"/>
+  <circle cx="346" cy="166" r="4" fill="{{ foreground }}" fill-opacity=".16"/>
+  <circle cx="376" cy="166" r="4" fill="{{ foreground }}" fill-opacity=".16"/>
+  <circle cx="406" cy="166" r="10" fill="{{ foreground }}"/>
   <circle cx="106" cy="196" r="10" fill="{{ foreground }}"/>
   <circle cx="136" cy="196" r="10" fill="{{ foreground }}"/>
   <circle cx="166" cy="196" r="4" fill="{{ foreground }}" fill-opacity=".16"/>
@@ -63,9 +63,9 @@
   <circle cx="226" cy="256" r="10" fill="{{ foreground }}"/>
   <circle cx="256" cy="256" r="4" fill="{{ foreground }}" fill-opacity=".16"/>
   <circle cx="286" cy="256" r="10" fill="{{ foreground }}"/>
-  <circle cx="316" cy="256" r="4" fill="{{ foreground }}" fill-opacity=".16"/>
-  <circle cx="346" cy="256" r="4" fill="{{ foreground }}" fill-opacity=".16"/>
-  <circle cx="376" cy="256" r="4" fill="{{ foreground }}" fill-opacity=".16"/>
+  <circle cx="316" cy="256" r="10" fill="{{ foreground }}"/>
+  <circle cx="346" cy="256" r="10" fill="{{ foreground }}"/>
+  <circle cx="376" cy="256" r="10" fill="{{ foreground }}"/>
   <circle cx="406" cy="256" r="10" fill="{{ foreground }}"/>
   <circle cx="106" cy="286" r="10" fill="{{ foreground }}"/>
   <circle cx="136" cy="286" r="4" fill="{{ foreground }}" fill-opacity=".16"/>
@@ -95,11 +95,11 @@
   <circle cx="196" cy="346" r="4" fill="{{ foreground }}" fill-opacity=".16"/>
   <circle cx="226" cy="346" r="10" fill="{{ foreground }}"/>
   <circle cx="256" cy="346" r="4" fill="{{ foreground }}" fill-opacity=".16"/>
-  <circle cx="286" cy="346" r="4" fill="{{ foreground }}" fill-opacity=".16"/>
-  <circle cx="316" cy="346" r="10" fill="{{ foreground }}"/>
-  <circle cx="346" cy="346" r="10" fill="{{ foreground }}"/>
-  <circle cx="376" cy="346" r="10" fill="{{ foreground }}"/>
-  <circle cx="406" cy="346" r="4" fill="{{ foreground }}" fill-opacity=".16"/>
+  <circle cx="286" cy="346" r="10" fill="{{ foreground }}"/>
+  <circle cx="316" cy="346" r="4" fill="{{ foreground }}" fill-opacity=".16"/>
+  <circle cx="346" cy="346" r="4" fill="{{ foreground }}" fill-opacity=".16"/>
+  <circle cx="376" cy="346" r="4" fill="{{ foreground }}" fill-opacity=".16"/>
+  <circle cx="406" cy="346" r="10" fill="{{ foreground }}"/>
   <circle cx="106" cy="376" r="4" fill="{{ foreground }}" fill-opacity=".16"/>
   <circle cx="136" cy="376" r="4" fill="{{ foreground }}" fill-opacity=".16"/>
   <circle cx="166" cy="376" r="4" fill="{{ foreground }}" fill-opacity=".16"/>
